@@ -58,4 +58,5 @@ jobs:
       - name: Auditer les dépendances
         run: |
           python -m pip install pip-audit
-          python -m pip_audit -r requirements.txt
+          # Faille pillow sans version corrigee au 2026-12-30 : ignoree provisoirement, a retirer des qu une version corrigee sort
+          python -m pip_audit -r requirements.txt --ignore-vuln CVE-2026-137940
