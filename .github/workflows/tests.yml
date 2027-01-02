@@ -2,7 +2,7 @@ name: Vérifications
 
 "on":
   push:
-    branches: ["**"]
+    branches: [main]
   pull_request:
   workflow_dispatch:
   workflow_call:
@@ -29,11 +29,11 @@ jobs:
       PYTHONPATH: "${{ github.workspace }}/src"
     steps:
       - name: Lire les sources
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Préparer Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - name: Installer les dépendances
